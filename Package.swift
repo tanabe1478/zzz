@@ -11,8 +11,19 @@ let package = Package(
         .library(name: "NanoCodeCore", targets: ["NanoCodeCore"]),
         .executable(name: "zzz", targets: ["zzz"]),
     ],
+    dependencies: [
+        .package(
+            url: "https://github.com/swift-server/async-http-client.git",
+            from: "1.30.0"
+        ),
+    ],
     targets: [
-        .target(name: "NanoCodeCore"),
+        .target(
+            name: "NanoCodeCore",
+            dependencies: [
+                .product(name: "AsyncHTTPClient", package: "async-http-client"),
+            ]
+        ),
         .executableTarget(
             name: "zzz",
             dependencies: ["NanoCodeCore"]

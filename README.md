@@ -13,8 +13,13 @@ Windowsでは[Dev Containers](https://code.visualstudio.com/docs/devcontainers/c
 
 ```sh
 swift test
-swift run zzz
+
+export OPENAI_API_KEY="..."
+export OPENAI_MODEL="gpt-4.1-mini"
+swift run zzz "SwiftのActorを説明して"
 ```
+
+OpenAI互換エンドポイントを使う場合は、`OPENAI_BASE_URL`にChat Completions APIの完全なURLを指定します。
 
 Dev Containerは公式の`swift:6.2-noble`イメージを使用します。WindowsへSwiftを直接導入する場合は、[Swift.orgの手順](https://www.swift.org/install/windows/)も利用できます。
 
@@ -28,8 +33,8 @@ Dev Containerは公式の`swift:6.2-noble`イメージを使用します。Windo
 
 ## ロードマップ
 
-- [ ] SSEパーサー
-- [ ] OpenAI互換ストリーミングAPI
+- [x] SSEパーサー
+- [x] OpenAI互換ストリーミングAPI
 - [ ] エージェントループとtool calling
 - [ ] ファイル読み書き・編集ツール
 - [ ] 承認とコマンド実行
